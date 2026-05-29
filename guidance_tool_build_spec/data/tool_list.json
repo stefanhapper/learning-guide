@@ -1,0 +1,40 @@
+{
+  "_note": "PLACEHOLDER seed — confirm/extend in L&D workshop",
+  "tools": [
+    {
+      "id": "sysper",
+      "name": "Sysper",
+      "theme": "hr-systems-sysper-jsis-rcam"
+    },
+    {
+      "id": "summa",
+      "name": "SUMMA",
+      "theme": "budget-and-financial-circuits"
+    },
+    {
+      "id": "abac",
+      "name": "ABAC",
+      "theme": "budget-and-financial-circuits"
+    },
+    {
+      "id": "ares",
+      "name": "Ares",
+      "theme": "document-management-ares-edomec"
+    },
+    {
+      "id": "edomec",
+      "name": "eDomec",
+      "theme": "document-management-ares-edomec"
+    },
+    {
+      "id": "m365",
+      "name": "Microsoft 365",
+      "theme": "microsoft-365-and-collaboration-tools"
+    },
+    {
+      "id": "gpt-at-ec",
+      "name": "GPT@EC",
+      "theme": "ai-and-gpt-ec"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "strategy-law-and-policymaking",
+    "name": "Strategy, Law & Policymaking"
+  },
+  {
+    "id": "leadership-and-management",
+    "name": "Leadership & Management"
+  },
+  {
+    "id": "human-resources",
+    "name": "Human Resources"
+  },
+  {
+    "id": "it-and-digital-skills",
+    "name": "IT & Digital Skills"
+  },
+  {
+    "id": "languages",
+    "name": "Languages"
+  },
+  {
+    "id": "finance-and-admin",
+    "name": "Finance & Admin"
+  },
+  {
+    "id": "communication",
+    "name": "Communication"
+  },
+  {
+    "id": "security-safety-and-compliance",
+    "name": "Security, Safety & Compliance"
+  },
+  {
+    "id": "eu-policy-areas",
+    "name": "EU Policy Areas"
+  }
+]

@@ -1,0 +1,188 @@
+# 02 — Data Model
+
+The tool runs entirely on static JSON: a tagged catalogue plus a few small reference
+tables. **No database, no pipeline, no backend** is required for the PoC. All files live
+in `data/` and are imported/fetched as static assets. The reference tables are the
+"brain" of the tool, owned by L&D and maintained by hand.
+
+All `id` fields are **slugs** (lowercase, `&`→`and`, non-alphanumerics→`-`). Slugs are
+the join keys between files. Keep them stable.
+
+---
+
+## 1. `clusters.json` — 9 top-level L&D categories
+```ts
+type Cluster = { id: string; name: string };
+```
+The 9: Strategy/Law & Policymaking, Leadership & Management, Human Resources,
+IT & Digital Skills, Languages, Finance & Admin, Communication,
+Security/Safety & Compliance, EU Policy Areas.
+
+## 2. `roles.json` — the 18 role families (matrix columns)
+```ts
+type Role = { id: string; label: string };
+```
+Roles: Administrative assistance, Audit, Budget and finance, Communication,
+Conferences and logistics, Document management, Economics, Learning & development,
+Statistics, Law, Science and Research, Policymaking, IT, International relations,
+Security, Translation and interpretation, Management, Human resources.
+
+> Open items for L&D (from the strategy, §9): confirm the "Learning & development"
+> role; consider splitting "Management" into team-leader / middle / senior; check the
+> breadth of "Administrative assistance". The data model is unaffected by these — they
+> only change the contents of `roles.json` and the matrix columns.
+
+## 3. `career_stages.json` — 4 levels (NOT in the matrix)
+```ts
+type CareerStage = { id: string; label: string; desc: string; order: number };
+```
+`newcomer`(0), `establishing`(1), `experienced`(2), `senior`(3). The `order` field is
+used by the ranker for level-distance maths. **Career stage is applied at scoring time,
+never encoded in the matrix.**
+
+## 4. `themes.json` — the ~50 themes WITH the role matrix folded in ⭐
+This is the single source of truth for the relevance matrix. 57 theme rows.
+```ts
+type Branch =
+  | 'Recommend'
+  | 'Browse: language'
+  | 'Browse: tool'
+  | 'Browse: policy'
+  | 'Browse: mandatory'
+  | 'Browse: newcomer';
+
+type Weight = 'H' | 'M' | 'L'; // blank/not-relevant is simply absent from roleWeights
+
+type Theme = {
+  id: string;
+  name: string;
+  cluster: string;       // -> clusters.json id
+  clusterName: string;
+  branch: Branch;
+  roleWeights: Record<string /*roleId*/, Weight>; // only present roles are relevant
+};
+```
+Read H/M/L as: **H** strongly relevant (prominent), **M** somewhat relevant (secondary,
+broadening), **L** mildly relevant (occasional, low weight). Absent = not relevant,
+exclude. Cross-cutting themes (Wellbeing, Ethics, D&I, Career & mobility) carry an
+**L floor across all roles** so they surface quietly everywhere — confirm/tighten in
+the workshop.
+
+## 5. `courses.json` — the 2,052-course catalogue ⭐
+```ts
+type Course = {
+  id: string;                 // catalogue template code, e.g. "002433-GEN"
+  name: string;
+  description: string;
+  cluster: string;            // -> clusters.json id
+  clusterName: string;
+  clusterConfidence: number;  // 0..1, the upstream cluster-tagging score
+  avgHours: number | null;
+  participants: number | null;
+  participantHours: number | null;
+
+  // --- theme layer (now POPULATED on all rows; see status note below) ---
+  theme: string;              // -> themes.json id  (join key for recommend mode)
+  themeConfidence: number;    // 0.20..0.97, the theme best-guess score (see §5.1)
+
+  // --- still TODO (null today; the engine degrades gracefully without them) ---
+  level: CareerStage['id'] | null;   // newcomer|establishing|experienced|senior
+  audienceOverride: string[] | null; // optional [roleId,...] when a course breaks its
+                                      // theme's default role profile; null on most
+};
+```
+
+### 5.1 Status of each tag (read before wiring the engine)
+- **`theme` — DONE (draft).** All 2,052 courses are theme-tagged. Tags were produced by a
+  keyword best-guess pass (course name + description matched against theme keywords,
+  constrained to the themes within each course's cluster). **Not yet human-verified** —
+  treat as a strong draft pending the L&D review pass.
+- **`themeConfidence` — DONE.** Range **0.20–0.97**. Higher = stronger, more specific
+  evidence (a name hit or an anchor term such as SUMMA, GDPR, Ares, EPSO, PM²). A fixed
+  **0.20** means the course matched no theme keyword and was placed in a
+  **`general-<cluster>` bucket** (e.g. `general-human-resources`). ~31% of courses are
+  in a General bucket — mostly generic info-sessions, away-days, and courses mis-clustered
+  upstream. **Exclude `general-*` themes and `themeConfidence < 0.5` from recommend mode**
+  (see `03_ranking_algorithm.md §2`); they may still appear in browse sections.
+- **`level` — TODO.** Null on every course. Auto-extractable from names/descriptions.
+- **`audienceOverride` — TODO.** Null on every course; expected on perhaps 200–300.
+
+> Note vs. earlier drafts of this spec: `theme` is no longer null and a new
+> `themeConfidence` field has been added. The `general-<cluster>` ids are **not** rows in
+> `themes.json` (they are deliberate "no match" sentinels) — the engine must treat any
+> `theme` starting with `general-` as "not recommendable", not look it up in the matrix.
+
+### 5.2 Two-mode engine — still required, now mostly for the General buckets
+Because some courses resolve to a real theme and some to a `general-<cluster>` sentinel,
+the engine still chooses per course at runtime:
+
+- **Theme-granularity (normal path):** `course.theme` is a real theme id → join straight
+  to that matrix row. Full precision. This is now the common case.
+- **Cluster-granularity (fallback):** `course.theme` is missing **or** a `general-*`
+  sentinel → match against **all `Recommend` themes within the course's cluster**, taking
+  the **maximum role weight** for the user's role. Keep this path: it covers the General
+  buckets and any future course that arrives untagged.
+
+Build the engine to read whatever is present. As the L&D review upgrades draft tags and
+fills in `level`, recommendation quality climbs with **no code change**. Do not hard-code
+the assumption that every `theme` is a valid matrix row.
+
+When `level` is null the level-distance term is neutralised (treated as
+"unknown → no bonus, no penalty"; see `03_ranking_algorithm.md §3`).
+
+### Confidence buckets, for the exclusion rule
+Two independent scores per course:
+- **`clusterConfidence`** (upstream cluster tag): of 2,052 courses ~678 high (≥0.8),
+  ~763 medium (0.5–0.8), ~611 low (<0.5).
+- **`themeConfidence`** (this theming pass): ~911 high (≥0.8), ~466 medium (0.5–0.8),
+  ~675 low (<0.5), of which ~634 are `general-*` buckets pinned at 0.20.
+
+Recommend mode **excludes** `themeConfidence < 0.5` and any `general-*` theme (see
+`03_ranking_algorithm.md §2`). Such courses may still appear in browse sections if they
+match a filter.
+
+## 6. Reference tables (small, hand-maintained, PLACEHOLDER seeds provided)
+
+### `tool_list.json` — tools offered in the Q4 tool picker
+```ts
+type Tool = { id: string; name: string; theme: string /* -> themes.json id */ };
+```
+Seeded with Sysper, SUMMA, ABAC, Ares, eDomec, Microsoft 365, GPT@EC, each pointing at
+its `Browse: tool` (or AI) theme. **Confirm/extend in the workshop.**
+
+### `mandatory_list.json` — Q7 checklist source
+```ts
+type MandatoryList = { mandatoryThemes: string[]; courses: { id: string; name: string }[] };
+```
+Currently `courses: []` — **must be populated** with the real mandatory course ids
+(derivable from the `Browse: mandatory` themes: Cybersecurity & information security,
+Data protection (GDPR), Health/safety & first aid). Until populated, Q7 shows an empty
+checklist and the mandatory section is hidden.
+
+### `dg_policy_map.json` — DG → policy theme(s) for Q6 pre-fill
+```ts
+type DgPolicyMap = {
+  policyThemes: { id: string; name: string }[]; // the 9 EU Policy Areas themes
+  map: Record<string /*DG name*/, string[] /*policy theme ids*/>;
+};
+```
+Seeded with three example DGs (ENV, TRADE, TAXUD). **L&D must complete the full map.**
+The DG dropdown in Q3 should be driven by `Object.keys(map)` (plus an "Other / not
+listed" option that skips the pre-fill).
+
+### Files still "To do" per the strategy (not blocking the build)
+Level extraction job, full DG map, full tool list, full mandatory list, and the
+human-review pass over low-confidence tags. The app degrades gracefully without them.
+
+---
+
+## 7. Validation the build should run on load (fail loud in dev)
+- Every `theme.roleWeights` key exists in `roles.json`.
+- Every `course.cluster` exists in `clusters.json`.
+- Every `tool.theme`, `mandatory theme`, and `dg map target` exists in `themes.json`.
+- Every `course.theme` either exists in `themes.json` **or** starts with `general-`
+  followed by a valid cluster id (the "no match" sentinel — not a matrix row).
+- No duplicate ids within any file.
+
+A tiny `validateData()` run at startup (dev only) prevents silent mis-joins, which are
+the highest-risk failure mode in a tag-driven tool.

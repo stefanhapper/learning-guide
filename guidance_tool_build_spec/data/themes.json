@@ -1,0 +1,899 @@
+[
+  {
+    "id": "policy-cycle-and-better-regulation",
+    "name": "Policy cycle & better regulation",
+    "cluster": "strategy-law-and-policymaking",
+    "clusterName": "Strategy, Law & Policymaking",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "communication": "M",
+      "economics": "H",
+      "learning-and-development": "L",
+      "statistics": "M",
+      "law": "H",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "impact-assessment-and-evaluation",
+    "name": "Impact assessment & evaluation",
+    "cluster": "strategy-law-and-policymaking",
+    "clusterName": "Strategy, Law & Policymaking",
+    "branch": "Recommend",
+    "roleWeights": {
+      "audit": "M",
+      "budget-and-finance": "M",
+      "communication": "L",
+      "economics": "H",
+      "learning-and-development": "L",
+      "statistics": "H",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "legal-drafting-and-legislative-process",
+    "name": "Legal drafting & legislative process",
+    "cluster": "strategy-law-and-policymaking",
+    "clusterName": "Strategy, Law & Policymaking",
+    "branch": "Recommend",
+    "roleWeights": {
+      "economics": "L",
+      "law": "H",
+      "policymaking": "H",
+      "international-relations": "M",
+      "translation-and-interpretation": "L",
+      "management": "L"
+    }
+  },
+  {
+    "id": "eu-institutions-and-inter-institutional-relations",
+    "name": "EU institutions & inter-institutional relations",
+    "cluster": "strategy-law-and-policymaking",
+    "clusterName": "Strategy, Law & Policymaking",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "communication": "M",
+      "economics": "M",
+      "learning-and-development": "L",
+      "law": "H",
+      "policymaking": "H",
+      "international-relations": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "strategic-foresight-and-governance",
+    "name": "Strategic foresight & governance",
+    "cluster": "strategy-law-and-policymaking",
+    "clusterName": "Strategy, Law & Policymaking",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "L",
+      "economics": "M",
+      "statistics": "L",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "M",
+      "management": "H"
+    }
+  },
+  {
+    "id": "first-time-managers-and-team-leaders",
+    "name": "First-time managers & team leaders",
+    "cluster": "leadership-and-management",
+    "clusterName": "Leadership & Management",
+    "branch": "Recommend",
+    "roleWeights": {
+      "learning-and-development": "M",
+      "management": "H",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "middle-and-senior-management-programmes",
+    "name": "Middle & senior management programmes",
+    "cluster": "leadership-and-management",
+    "clusterName": "Leadership & Management",
+    "branch": "Recommend",
+    "roleWeights": {
+      "learning-and-development": "M",
+      "management": "H",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "performance-and-feedback",
+    "name": "Performance & feedback",
+    "cluster": "leadership-and-management",
+    "clusterName": "Leadership & Management",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "L",
+      "budget-and-finance": "L",
+      "communication": "L",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "L",
+      "learning-and-development": "M",
+      "statistics": "L",
+      "law": "L",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "international-relations": "L",
+      "security": "L",
+      "translation-and-interpretation": "L",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "change-management-and-organisational-development",
+    "name": "Change management & organisational development",
+    "cluster": "leadership-and-management",
+    "clusterName": "Leadership & Management",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "M",
+      "learning-and-development": "M",
+      "policymaking": "M",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "project-management-methodology-pm",
+    "name": "Project management methodology (PM²)",
+    "cluster": "leadership-and-management",
+    "clusterName": "Leadership & Management",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "budget-and-finance": "M",
+      "communication": "L",
+      "conferences-and-logistics": "L",
+      "learning-and-development": "L",
+      "science-and-research": "M",
+      "policymaking": "M",
+      "it": "M",
+      "international-relations": "L",
+      "management": "H"
+    }
+  },
+  {
+    "id": "onboarding-and-ec-induction",
+    "name": "Onboarding & EC induction",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Browse: newcomer",
+    "roleWeights": {
+      "learning-and-development": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "career-and-mobility-epso-internal-moves",
+    "name": "Career & mobility (EPSO, internal moves)",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "M",
+      "audit": "L",
+      "budget-and-finance": "L",
+      "communication": "L",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "L",
+      "learning-and-development": "H",
+      "statistics": "L",
+      "law": "L",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "international-relations": "L",
+      "security": "L",
+      "translation-and-interpretation": "L",
+      "management": "M",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "wellbeing-and-mental-health",
+    "name": "Wellbeing & mental health",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "L",
+      "budget-and-finance": "L",
+      "communication": "L",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "L",
+      "learning-and-development": "H",
+      "statistics": "L",
+      "law": "L",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "international-relations": "L",
+      "security": "L",
+      "translation-and-interpretation": "L",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "ethics-and-workplace-conduct",
+    "name": "Ethics & workplace conduct",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "M",
+      "budget-and-finance": "L",
+      "communication": "L",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "L",
+      "learning-and-development": "M",
+      "statistics": "L",
+      "law": "H",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "international-relations": "L",
+      "security": "M",
+      "translation-and-interpretation": "L",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "hr-systems-sysper-jsis-rcam",
+    "name": "HR systems (Sysper, JSIS, RCAM)",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Browse: tool",
+    "roleWeights": {
+      "administrative-assistance": "H",
+      "management": "M",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "diversity-equality-and-inclusion",
+    "name": "Diversity, equality & inclusion",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "L",
+      "budget-and-finance": "L",
+      "communication": "M",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "L",
+      "learning-and-development": "H",
+      "statistics": "L",
+      "law": "L",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "international-relations": "L",
+      "security": "L",
+      "translation-and-interpretation": "L",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "retirement-and-end-of-career",
+    "name": "Retirement & end-of-career",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "coaching-and-internal-facilitation",
+    "name": "Coaching & internal facilitation",
+    "cluster": "human-resources",
+    "clusterName": "Human Resources",
+    "branch": "Recommend",
+    "roleWeights": {
+      "learning-and-development": "H",
+      "management": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "microsoft-365-and-collaboration-tools",
+    "name": "Microsoft 365 & collaboration tools",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Browse: tool",
+    "roleWeights": {
+      "administrative-assistance": "H",
+      "audit": "M",
+      "budget-and-finance": "M",
+      "communication": "M",
+      "conferences-and-logistics": "M",
+      "document-management": "M",
+      "economics": "M",
+      "learning-and-development": "M",
+      "statistics": "M",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "M",
+      "it": "H",
+      "international-relations": "M",
+      "security": "M",
+      "translation-and-interpretation": "M",
+      "management": "M",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "ai-and-gpt-ec",
+    "name": "AI & GPT@EC",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "M",
+      "budget-and-finance": "L",
+      "communication": "M",
+      "conferences-and-logistics": "L",
+      "document-management": "L",
+      "economics": "M",
+      "learning-and-development": "M",
+      "statistics": "H",
+      "law": "M",
+      "science-and-research": "H",
+      "policymaking": "M",
+      "it": "H",
+      "international-relations": "M",
+      "security": "L",
+      "translation-and-interpretation": "M",
+      "management": "M",
+      "human-resources": "L"
+    }
+  },
+  {
+    "id": "data-analytics-and-visualisation",
+    "name": "Data analytics & visualisation",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "H",
+      "budget-and-finance": "M",
+      "communication": "M",
+      "document-management": "L",
+      "economics": "H",
+      "statistics": "H",
+      "law": "L",
+      "science-and-research": "H",
+      "policymaking": "M",
+      "it": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "programming-and-development",
+    "name": "Programming & development",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Recommend",
+    "roleWeights": {
+      "economics": "M",
+      "statistics": "H",
+      "science-and-research": "H",
+      "it": "H"
+    }
+  },
+  {
+    "id": "ec-specific-it-systems",
+    "name": "EC-specific IT systems",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Browse: tool",
+    "roleWeights": {
+      "administrative-assistance": "M",
+      "document-management": "H",
+      "it": "H",
+      "translation-and-interpretation": "M"
+    }
+  },
+  {
+    "id": "cloud-infrastructure-and-it-operations",
+    "name": "Cloud, infrastructure & IT operations",
+    "cluster": "it-and-digital-skills",
+    "clusterName": "IT & Digital Skills",
+    "branch": "Recommend",
+    "roleWeights": {
+      "it": "H"
+    }
+  },
+  {
+    "id": "language-courses",
+    "name": "Language courses",
+    "cluster": "languages",
+    "clusterName": "Languages",
+    "branch": "Browse: language",
+    "roleWeights": {
+      "communication": "M",
+      "law": "M",
+      "policymaking": "M",
+      "international-relations": "H",
+      "translation-and-interpretation": "H",
+      "management": "M",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "translation-tools-and-technology",
+    "name": "Translation tools & technology",
+    "cluster": "languages",
+    "clusterName": "Languages",
+    "branch": "Browse: language",
+    "roleWeights": {
+      "translation-and-interpretation": "H"
+    }
+  },
+  {
+    "id": "interpretation",
+    "name": "Interpretation",
+    "cluster": "languages",
+    "clusterName": "Languages",
+    "branch": "Browse: language",
+    "roleWeights": {
+      "translation-and-interpretation": "H"
+    }
+  },
+  {
+    "id": "terminology",
+    "name": "Terminology",
+    "cluster": "languages",
+    "clusterName": "Languages",
+    "branch": "Browse: language",
+    "roleWeights": {
+      "law": "M",
+      "translation-and-interpretation": "H"
+    }
+  },
+  {
+    "id": "procurement-and-tendering",
+    "name": "Procurement & tendering",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "M",
+      "audit": "H",
+      "budget-and-finance": "H",
+      "communication": "L",
+      "conferences-and-logistics": "M",
+      "science-and-research": "L",
+      "policymaking": "L",
+      "it": "L",
+      "management": "M"
+    }
+  },
+  {
+    "id": "grants-management",
+    "name": "Grants management",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "M",
+      "audit": "H",
+      "budget-and-finance": "H",
+      "science-and-research": "H",
+      "policymaking": "M",
+      "international-relations": "M",
+      "management": "L"
+    }
+  },
+  {
+    "id": "budget-and-financial-circuits",
+    "name": "Budget & financial circuits",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Browse: tool",
+    "roleWeights": {
+      "administrative-assistance": "H",
+      "audit": "H",
+      "budget-and-finance": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "audit-and-internal-control",
+    "name": "Audit & internal control",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Recommend",
+    "roleWeights": {
+      "audit": "H",
+      "budget-and-finance": "M",
+      "policymaking": "L",
+      "management": "M"
+    }
+  },
+  {
+    "id": "fraud-prevention-and-financial-ethics",
+    "name": "Fraud prevention & financial ethics",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "H",
+      "budget-and-finance": "H",
+      "law": "M",
+      "management": "M",
+      "human-resources": "L"
+    }
+  },
+  {
+    "id": "document-management-ares-edomec",
+    "name": "Document management (Ares, eDomec)",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Browse: tool",
+    "roleWeights": {
+      "administrative-assistance": "H",
+      "audit": "L",
+      "budget-and-finance": "L",
+      "document-management": "H",
+      "law": "M",
+      "management": "M"
+    }
+  },
+  {
+    "id": "transparency-and-access-to-documents",
+    "name": "Transparency & access to documents",
+    "cluster": "finance-and-admin",
+    "clusterName": "Finance & Admin",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "M",
+      "communication": "M",
+      "document-management": "H",
+      "law": "H",
+      "policymaking": "M"
+    }
+  },
+  {
+    "id": "writing-and-editorial-skills",
+    "name": "Writing & editorial skills",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "L",
+      "audit": "L",
+      "communication": "H",
+      "economics": "M",
+      "learning-and-development": "M",
+      "statistics": "L",
+      "law": "H",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "M",
+      "translation-and-interpretation": "H",
+      "management": "M",
+      "human-resources": "L"
+    }
+  },
+  {
+    "id": "public-speaking-and-presentation",
+    "name": "Public speaking & presentation",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "audit": "L",
+      "communication": "H",
+      "economics": "M",
+      "learning-and-development": "M",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "H",
+      "translation-and-interpretation": "L",
+      "management": "H",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "visual-design-and-multimedia",
+    "name": "Visual design & multimedia",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "H",
+      "conferences-and-logistics": "M",
+      "learning-and-development": "M",
+      "science-and-research": "L",
+      "policymaking": "L"
+    }
+  },
+  {
+    "id": "social-media-and-campaigns",
+    "name": "Social media & campaigns",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "H",
+      "policymaking": "M",
+      "international-relations": "M"
+    }
+  },
+  {
+    "id": "events-and-conferences",
+    "name": "Events & conferences",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "administrative-assistance": "M",
+      "communication": "H",
+      "conferences-and-logistics": "H",
+      "learning-and-development": "M",
+      "international-relations": "M",
+      "management": "M"
+    }
+  },
+  {
+    "id": "influencing-and-negotiating",
+    "name": "Influencing & negotiating",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "budget-and-finance": "L",
+      "communication": "M",
+      "economics": "M",
+      "law": "M",
+      "policymaking": "H",
+      "international-relations": "H",
+      "management": "H",
+      "human-resources": "M"
+    }
+  },
+  {
+    "id": "storytelling",
+    "name": "Storytelling",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "H",
+      "learning-and-development": "M",
+      "science-and-research": "M",
+      "policymaking": "M"
+    }
+  },
+  {
+    "id": "web-publishing-and-corporate-communication",
+    "name": "Web publishing & corporate communication",
+    "cluster": "communication",
+    "clusterName": "Communication",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "H",
+      "document-management": "M"
+    }
+  },
+  {
+    "id": "cybersecurity-and-information-security",
+    "name": "Cybersecurity & information security",
+    "cluster": "security-safety-and-compliance",
+    "clusterName": "Security, Safety & Compliance",
+    "branch": "Browse: mandatory",
+    "roleWeights": {
+      "document-management": "M",
+      "law": "M",
+      "it": "H",
+      "security": "H"
+    }
+  },
+  {
+    "id": "data-protection-gdpr",
+    "name": "Data protection (GDPR)",
+    "cluster": "security-safety-and-compliance",
+    "clusterName": "Security, Safety & Compliance",
+    "branch": "Browse: mandatory",
+    "roleWeights": {
+      "audit": "M",
+      "communication": "M",
+      "document-management": "H",
+      "law": "H",
+      "it": "M",
+      "security": "H",
+      "human-resources": "H"
+    }
+  },
+  {
+    "id": "physical-security-and-heat",
+    "name": "Physical security & HEAT",
+    "cluster": "security-safety-and-compliance",
+    "clusterName": "Security, Safety & Compliance",
+    "branch": "Recommend",
+    "roleWeights": {
+      "international-relations": "H",
+      "security": "H"
+    }
+  },
+  {
+    "id": "health-safety-and-first-aid",
+    "name": "Health, safety & first aid",
+    "cluster": "security-safety-and-compliance",
+    "clusterName": "Security, Safety & Compliance",
+    "branch": "Browse: mandatory",
+    "roleWeights": {
+      "conferences-and-logistics": "M",
+      "science-and-research": "M",
+      "security": "H"
+    }
+  },
+  {
+    "id": "business-continuity-and-crisis-management",
+    "name": "Business continuity & crisis management",
+    "cluster": "security-safety-and-compliance",
+    "clusterName": "Security, Safety & Compliance",
+    "branch": "Recommend",
+    "roleWeights": {
+      "communication": "M",
+      "it": "M",
+      "security": "H",
+      "management": "M"
+    }
+  },
+  {
+    "id": "agriculture-food-and-environment",
+    "name": "Agriculture, food & environment",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "M",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "M"
+    }
+  },
+  {
+    "id": "energy-and-transport",
+    "name": "Energy & transport",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "M",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "international-relations": "M"
+    }
+  },
+  {
+    "id": "competition-single-market-and-industry",
+    "name": "Competition, single market & industry",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "H",
+      "law": "H",
+      "policymaking": "H",
+      "international-relations": "M"
+    }
+  },
+  {
+    "id": "trade-and-customs",
+    "name": "Trade & customs",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "budget-and-finance": "M",
+      "economics": "M",
+      "law": "M",
+      "policymaking": "H",
+      "international-relations": "H"
+    }
+  },
+  {
+    "id": "justice-fundamental-rights-and-migration",
+    "name": "Justice, fundamental rights & migration",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "law": "H",
+      "policymaking": "H",
+      "international-relations": "M"
+    }
+  },
+  {
+    "id": "foreign-policy-and-development-cooperation",
+    "name": "Foreign policy & development cooperation",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "M",
+      "policymaking": "H",
+      "international-relations": "H",
+      "security": "M"
+    }
+  },
+  {
+    "id": "research-innovation-and-digital-policy",
+    "name": "Research, innovation & digital policy",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "M",
+      "law": "M",
+      "science-and-research": "H",
+      "policymaking": "H",
+      "it": "H"
+    }
+  },
+  {
+    "id": "taxation-and-economic-policy",
+    "name": "Taxation & economic policy",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "audit": "M",
+      "budget-and-finance": "M",
+      "economics": "H",
+      "law": "M",
+      "policymaking": "H"
+    }
+  },
+  {
+    "id": "employment-social-affairs-and-health",
+    "name": "Employment, social affairs & health",
+    "cluster": "eu-policy-areas",
+    "clusterName": "EU Policy Areas",
+    "branch": "Browse: policy",
+    "roleWeights": {
+      "economics": "M",
+      "law": "M",
+      "science-and-research": "M",
+      "policymaking": "H",
+      "human-resources": "M"
+    }
+  }
+]

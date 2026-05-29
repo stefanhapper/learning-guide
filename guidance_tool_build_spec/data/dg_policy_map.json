@@ -1,0 +1,594 @@
+{
+  "_note": "Full list of European Commission departments (von der Leyen II, 2026). Sources: official Commission 'Departments and executive agencies' page. Recent change reflected: DG NEAR was split (Feb 2025) into DG ENEST and DG MENA. Keys are the Q3 dropdown labels; values are policy theme ids (the 9 EU Policy Areas). Horizontal/corporate departments (HR, DIGIT, COMM, DGT, SG, etc.) intentionally map to [] — their staff get recommendations from role+stage, not a policy pre-fill. The theme mapping is a best-guess starting point; L&D should confirm in the workshop.",
+  "policyThemes": [
+    {
+      "id": "agriculture-food-and-environment",
+      "name": "Agriculture, food & environment"
+    },
+    {
+      "id": "energy-and-transport",
+      "name": "Energy & transport"
+    },
+    {
+      "id": "competition-single-market-and-industry",
+      "name": "Competition, single market & industry"
+    },
+    {
+      "id": "trade-and-customs",
+      "name": "Trade & customs"
+    },
+    {
+      "id": "justice-fundamental-rights-and-migration",
+      "name": "Justice, fundamental rights & migration"
+    },
+    {
+      "id": "foreign-policy-and-development-cooperation",
+      "name": "Foreign policy & development cooperation"
+    },
+    {
+      "id": "research-innovation-and-digital-policy",
+      "name": "Research, innovation & digital policy"
+    },
+    {
+      "id": "taxation-and-economic-policy",
+      "name": "Taxation & economic policy"
+    },
+    {
+      "id": "employment-social-affairs-and-health",
+      "name": "Employment, social affairs & health"
+    }
+  ],
+  "departments": [
+    {
+      "acronym": "AGRI",
+      "name": "Agriculture and Rural Development",
+      "type": "dg",
+      "policyThemes": [
+        "agriculture-food-and-environment"
+      ]
+    },
+    {
+      "acronym": "BUDG",
+      "name": "Budget",
+      "type": "dg",
+      "policyThemes": [
+        "taxation-and-economic-policy"
+      ]
+    },
+    {
+      "acronym": "CLIMA",
+      "name": "Climate Action",
+      "type": "dg",
+      "policyThemes": [
+        "agriculture-food-and-environment",
+        "energy-and-transport"
+      ]
+    },
+    {
+      "acronym": "COMM",
+      "name": "Communication",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "CNECT",
+      "name": "Communications Networks, Content and Technology",
+      "type": "dg",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "COMP",
+      "name": "Competition",
+      "type": "dg",
+      "policyThemes": [
+        "competition-single-market-and-industry"
+      ]
+    },
+    {
+      "acronym": "DEFIS",
+      "name": "Defence Industry and Space",
+      "type": "dg",
+      "policyThemes": [
+        "competition-single-market-and-industry",
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "DIGIT",
+      "name": "Digital Services",
+      "type": "dg",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "ECFIN",
+      "name": "Economic and Financial Affairs",
+      "type": "dg",
+      "policyThemes": [
+        "taxation-and-economic-policy"
+      ]
+    },
+    {
+      "acronym": "EAC",
+      "name": "Education, Youth, Sport and Culture",
+      "type": "dg",
+      "policyThemes": [
+        "employment-social-affairs-and-health"
+      ]
+    },
+    {
+      "acronym": "EMPL",
+      "name": "Employment, Social Affairs and Inclusion",
+      "type": "dg",
+      "policyThemes": [
+        "employment-social-affairs-and-health"
+      ]
+    },
+    {
+      "acronym": "ENER",
+      "name": "Energy",
+      "type": "dg",
+      "policyThemes": [
+        "energy-and-transport"
+      ]
+    },
+    {
+      "acronym": "ENEST",
+      "name": "Enlargement and Eastern Neighbourhood",
+      "type": "dg",
+      "policyThemes": [
+        "foreign-policy-and-development-cooperation"
+      ]
+    },
+    {
+      "acronym": "ENV",
+      "name": "Environment",
+      "type": "dg",
+      "policyThemes": [
+        "agriculture-food-and-environment"
+      ]
+    },
+    {
+      "acronym": "ECHO",
+      "name": "European Civil Protection and Humanitarian Aid Operations",
+      "type": "dg",
+      "policyThemes": [
+        "foreign-policy-and-development-cooperation"
+      ]
+    },
+    {
+      "acronym": "ESTAT",
+      "name": "Eurostat",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "FISMA",
+      "name": "Financial Stability, Financial Services and Capital Markets Union",
+      "type": "dg",
+      "policyThemes": [
+        "taxation-and-economic-policy",
+        "competition-single-market-and-industry"
+      ]
+    },
+    {
+      "acronym": "SANTE",
+      "name": "Health and Food Safety",
+      "type": "dg",
+      "policyThemes": [
+        "employment-social-affairs-and-health",
+        "agriculture-food-and-environment"
+      ]
+    },
+    {
+      "acronym": "HOME",
+      "name": "Migration and Home Affairs",
+      "type": "dg",
+      "policyThemes": [
+        "justice-fundamental-rights-and-migration"
+      ]
+    },
+    {
+      "acronym": "HR",
+      "name": "Human Resources and Security",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "GROW",
+      "name": "Internal Market, Industry, Entrepreneurship and SMEs",
+      "type": "dg",
+      "policyThemes": [
+        "competition-single-market-and-industry"
+      ]
+    },
+    {
+      "acronym": "INTPA",
+      "name": "International Partnerships",
+      "type": "dg",
+      "policyThemes": [
+        "foreign-policy-and-development-cooperation"
+      ]
+    },
+    {
+      "acronym": "SCIC",
+      "name": "Interpretation",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "JRC",
+      "name": "Joint Research Centre",
+      "type": "dg",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "JUST",
+      "name": "Justice and Consumers",
+      "type": "dg",
+      "policyThemes": [
+        "justice-fundamental-rights-and-migration"
+      ]
+    },
+    {
+      "acronym": "MARE",
+      "name": "Maritime Affairs and Fisheries",
+      "type": "dg",
+      "policyThemes": [
+        "agriculture-food-and-environment"
+      ]
+    },
+    {
+      "acronym": "MENA",
+      "name": "Middle East, North Africa and the Gulf",
+      "type": "dg",
+      "policyThemes": [
+        "foreign-policy-and-development-cooperation"
+      ]
+    },
+    {
+      "acronym": "MOVE",
+      "name": "Mobility and Transport",
+      "type": "dg",
+      "policyThemes": [
+        "energy-and-transport"
+      ]
+    },
+    {
+      "acronym": "REGIO",
+      "name": "Regional and Urban Policy",
+      "type": "dg",
+      "policyThemes": [
+        "competition-single-market-and-industry"
+      ]
+    },
+    {
+      "acronym": "RTD",
+      "name": "Research and Innovation",
+      "type": "dg",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "TAXUD",
+      "name": "Taxation and Customs Union",
+      "type": "dg",
+      "policyThemes": [
+        "trade-and-customs",
+        "taxation-and-economic-policy"
+      ]
+    },
+    {
+      "acronym": "TRADE",
+      "name": "Trade and Economic Security",
+      "type": "dg",
+      "policyThemes": [
+        "trade-and-customs"
+      ]
+    },
+    {
+      "acronym": "DGT",
+      "name": "Translation",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "OLAF",
+      "name": "European Anti-Fraud Office",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "SG",
+      "name": "Secretariat-General",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "SJ",
+      "name": "Legal Service",
+      "type": "dg",
+      "policyThemes": []
+    },
+    {
+      "acronym": "DPO",
+      "name": "Data Protection Officer",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "ECLIB",
+      "name": "European Commission Library",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "FPI",
+      "name": "Service for Foreign Policy Instruments",
+      "type": "service",
+      "policyThemes": [
+        "foreign-policy-and-development-cooperation"
+      ]
+    },
+    {
+      "acronym": "IAS",
+      "name": "Internal Audit Service",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "OIB",
+      "name": "Office for Infrastructure and Logistics — Brussels",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "OIL",
+      "name": "Office for Infrastructure and Logistics — Luxembourg",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "PMO",
+      "name": "Office for the Administration and Payment of Individual Entitlements (Paymaster's Office)",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "OP",
+      "name": "Publications Office of the European Union",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "IDEA",
+      "name": "Inspire, Debate, Engage and Accelerate Action (in-house think tank)",
+      "type": "service",
+      "policyThemes": []
+    },
+    {
+      "acronym": "RECOVER",
+      "name": "Recovery and Resilience Task Force",
+      "type": "service",
+      "policyThemes": [
+        "taxation-and-economic-policy"
+      ]
+    },
+    {
+      "acronym": "SRSS",
+      "name": "Structural Reform Support (DG REFORM)",
+      "type": "service",
+      "policyThemes": [
+        "taxation-and-economic-policy"
+      ]
+    },
+    {
+      "acronym": "CINEA",
+      "name": "European Climate, Infrastructure and Environment Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "agriculture-food-and-environment",
+        "energy-and-transport"
+      ]
+    },
+    {
+      "acronym": "EACEA",
+      "name": "European Education and Culture Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "employment-social-affairs-and-health"
+      ]
+    },
+    {
+      "acronym": "EISMEA",
+      "name": "European Innovation Council and SMEs Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "competition-single-market-and-industry",
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "ERCEA",
+      "name": "European Research Council Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "REA",
+      "name": "European Research Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "HADEA",
+      "name": "European Health and Digital Executive Agency",
+      "type": "agency",
+      "policyThemes": [
+        "employment-social-affairs-and-health",
+        "research-innovation-and-digital-policy"
+      ]
+    },
+    {
+      "acronym": "EPSO",
+      "name": "European Personnel Selection Office",
+      "type": "interinstitutional",
+      "policyThemes": []
+    },
+    {
+      "acronym": "EUSA",
+      "name": "European School of Administration",
+      "type": "interinstitutional",
+      "policyThemes": []
+    }
+  ],
+  "map": {
+    "DG AGRI — Agriculture and Rural Development": [
+      "agriculture-food-and-environment"
+    ],
+    "DG BUDG — Budget": [
+      "taxation-and-economic-policy"
+    ],
+    "DG CLIMA — Climate Action": [
+      "agriculture-food-and-environment",
+      "energy-and-transport"
+    ],
+    "DG COMM — Communication": [],
+    "DG CNECT — Communications Networks, Content and Technology": [
+      "research-innovation-and-digital-policy"
+    ],
+    "DG COMP — Competition": [
+      "competition-single-market-and-industry"
+    ],
+    "DG DEFIS — Defence Industry and Space": [
+      "competition-single-market-and-industry",
+      "research-innovation-and-digital-policy"
+    ],
+    "DG DIGIT — Digital Services": [
+      "research-innovation-and-digital-policy"
+    ],
+    "DG ECFIN — Economic and Financial Affairs": [
+      "taxation-and-economic-policy"
+    ],
+    "DG EAC — Education, Youth, Sport and Culture": [
+      "employment-social-affairs-and-health"
+    ],
+    "DG EMPL — Employment, Social Affairs and Inclusion": [
+      "employment-social-affairs-and-health"
+    ],
+    "DG ENER — Energy": [
+      "energy-and-transport"
+    ],
+    "DG ENEST — Enlargement and Eastern Neighbourhood": [
+      "foreign-policy-and-development-cooperation"
+    ],
+    "DG ENV — Environment": [
+      "agriculture-food-and-environment"
+    ],
+    "DG ECHO — European Civil Protection and Humanitarian Aid Operations": [
+      "foreign-policy-and-development-cooperation"
+    ],
+    "DG ESTAT — Eurostat": [],
+    "DG FISMA — Financial Stability, Financial Services and Capital Markets Union": [
+      "taxation-and-economic-policy",
+      "competition-single-market-and-industry"
+    ],
+    "DG SANTE — Health and Food Safety": [
+      "employment-social-affairs-and-health",
+      "agriculture-food-and-environment"
+    ],
+    "DG HOME — Migration and Home Affairs": [
+      "justice-fundamental-rights-and-migration"
+    ],
+    "DG HR — Human Resources and Security": [],
+    "DG GROW — Internal Market, Industry, Entrepreneurship and SMEs": [
+      "competition-single-market-and-industry"
+    ],
+    "DG INTPA — International Partnerships": [
+      "foreign-policy-and-development-cooperation"
+    ],
+    "DG SCIC — Interpretation": [],
+    "DG JRC — Joint Research Centre": [
+      "research-innovation-and-digital-policy"
+    ],
+    "DG JUST — Justice and Consumers": [
+      "justice-fundamental-rights-and-migration"
+    ],
+    "DG MARE — Maritime Affairs and Fisheries": [
+      "agriculture-food-and-environment"
+    ],
+    "DG MENA — Middle East, North Africa and the Gulf": [
+      "foreign-policy-and-development-cooperation"
+    ],
+    "DG MOVE — Mobility and Transport": [
+      "energy-and-transport"
+    ],
+    "DG REGIO — Regional and Urban Policy": [
+      "competition-single-market-and-industry"
+    ],
+    "DG RTD — Research and Innovation": [
+      "research-innovation-and-digital-policy"
+    ],
+    "DG TAXUD — Taxation and Customs Union": [
+      "trade-and-customs",
+      "taxation-and-economic-policy"
+    ],
+    "DG TRADE — Trade and Economic Security": [
+      "trade-and-customs"
+    ],
+    "DG DGT — Translation": [],
+    "DG OLAF — European Anti-Fraud Office": [],
+    "DG SG — Secretariat-General": [],
+    "DG SJ — Legal Service": [],
+    "DPO — Data Protection Officer": [],
+    "ECLIB — European Commission Library": [],
+    "FPI — Service for Foreign Policy Instruments": [
+      "foreign-policy-and-development-cooperation"
+    ],
+    "IAS — Internal Audit Service": [],
+    "OIB — Office for Infrastructure and Logistics — Brussels": [],
+    "OIL — Office for Infrastructure and Logistics — Luxembourg": [],
+    "PMO — Office for the Administration and Payment of Individual Entitlements (Paymaster's Office)": [],
+    "OP — Publications Office of the European Union": [],
+    "IDEA — Inspire, Debate, Engage and Accelerate Action (in-house think tank)": [],
+    "RECOVER — Recovery and Resilience Task Force": [
+      "taxation-and-economic-policy"
+    ],
+    "SRSS — Structural Reform Support (DG REFORM)": [
+      "taxation-and-economic-policy"
+    ],
+    "CINEA — European Climate, Infrastructure and Environment Executive Agency": [
+      "agriculture-food-and-environment",
+      "energy-and-transport"
+    ],
+    "EACEA — European Education and Culture Executive Agency": [
+      "employment-social-affairs-and-health"
+    ],
+    "EISMEA — European Innovation Council and SMEs Executive Agency": [
+      "competition-single-market-and-industry",
+      "research-innovation-and-digital-policy"
+    ],
+    "ERCEA — European Research Council Executive Agency": [
+      "research-innovation-and-digital-policy"
+    ],
+    "REA — European Research Executive Agency": [
+      "research-innovation-and-digital-policy"
+    ],
+    "HADEA — European Health and Digital Executive Agency": [
+      "employment-social-affairs-and-health",
+      "research-innovation-and-digital-policy"
+    ],
+    "EPSO — European Personnel Selection Office": [],
+    "EUSA — European School of Administration": []
+  }
+}

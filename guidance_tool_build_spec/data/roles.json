@@ -1,0 +1,74 @@
+[
+  {
+    "id": "administrative-assistance",
+    "label": "Administrative assistance"
+  },
+  {
+    "id": "audit",
+    "label": "Audit"
+  },
+  {
+    "id": "budget-and-finance",
+    "label": "Budget and finance"
+  },
+  {
+    "id": "communication",
+    "label": "Communication"
+  },
+  {
+    "id": "conferences-and-logistics",
+    "label": "Conferences and logistics"
+  },
+  {
+    "id": "document-management",
+    "label": "Document management"
+  },
+  {
+    "id": "economics",
+    "label": "Economics"
+  },
+  {
+    "id": "learning-and-development",
+    "label": "Learning & development"
+  },
+  {
+    "id": "statistics",
+    "label": "Statistics"
+  },
+  {
+    "id": "law",
+    "label": "Law"
+  },
+  {
+    "id": "science-and-research",
+    "label": "Science and Research"
+  },
+  {
+    "id": "policymaking",
+    "label": "Policymaking"
+  },
+  {
+    "id": "it",
+    "label": "IT"
+  },
+  {
+    "id": "international-relations",
+    "label": "International relations"
+  },
+  {
+    "id": "security",
+    "label": "Security"
+  },
+  {
+    "id": "translation-and-interpretation",
+    "label": "Translation and interpretation"
+  },
+  {
+    "id": "management",
+    "label": "Management"
+  },
+  {
+    "id": "human-resources",
+    "label": "Human resources"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "_note": "PLACEHOLDER — populate with the actual mandatory course ids from the catalogue",
+  "mandatoryThemes": [
+    "cybersecurity-and-information-security",
+    "data-protection-gdpr",
+    "health-safety-and-first-aid"
+  ],
+  "courses": []
+}
