@@ -2,7 +2,7 @@
 
 The tool runs entirely on static JSON: a tagged catalogue plus a few small reference
 tables. **No database, no pipeline, no backend** is required for the PoC. All files live
-in `data/` and are imported/fetched as static assets. The reference tables are the
+in `public/data/` and are fetched as static assets at `/data/`. The reference tables are the
 "brain" of the tool, owned by L&D and maintained by hand.
 
 All `id` fields are **slugs** (lowercase, `&`→`and`, non-alphanumerics→`-`). Slugs are
@@ -159,27 +159,58 @@ Currently `courses: []` — **must be populated** with the real mandatory course
 Data protection (GDPR), Health/safety & first aid). Until populated, Q7 shows an empty
 checklist and the mandatory section is hidden.
 
-### `dg_policy_map.json` — DG → policy theme(s) for Q6 pre-fill
+### `dg_policy_map.json` — DG → policy theme(s) for Q6 pre-fill, plus the Q3 DG list
 ```ts
+type DepartmentType = 'dg' | 'service' | 'agency' | 'interinstitutional';
+
+type Department = {
+  acronym: string;          // e.g. "AGRI", "TRADE", "HR"
+  name: string;             // full official name
+  type: DepartmentType;
+  policyThemes: string[];   // -> policyThemes ids; [] for horizontal departments
+};
+
 type DgPolicyMap = {
   policyThemes: { id: string; name: string }[]; // the 9 EU Policy Areas themes
-  map: Record<string /*DG name*/, string[] /*policy theme ids*/>;
+  departments: Department[];                     // full structured list (Q3 dropdown source)
+  map: Record<string /*dropdown label*/, string[] /*policy theme ids*/>;
 };
 ```
-Seeded with three example DGs (ENV, TRADE, TAXUD). **L&D must complete the full map.**
-The DG dropdown in Q3 should be driven by `Object.keys(map)` (plus an "Other / not
-listed" option that skips the pre-fill).
+**Now complete (not a seed).** Holds all **55 current Commission departments** (36 DGs,
+11 services, 6 executive agencies, 2 interinstitutional), verified against the official
+Commission "Departments and executive agencies" page in 2026 — including the Feb-2025
+split of DG NEAR into **DG ENEST** and **DG MENA**, and current names (e.g. DG TRADE =
+"Trade and Economic Security", DIGIT = "Digital Services").
+
+- **Q3 dropdown** is driven by `departments` (or equivalently `Object.keys(map)`), plus
+  an "Other / not listed" option that skips the pre-fill. The `type` field lets you
+  group the dropdown (DGs / services / agencies) if desired.
+- **`map` keys are the dropdown labels**, formatted `"DG AGRI — Agriculture and Rural
+  Development"` (DGs get a `DG ` prefix; services/agencies/interinstitutional do not).
+  Values are the policy theme ids used to pre-fill Q6.
+- **Horizontal / corporate departments map to `[]`** (18 of them: HR, COMM, DIGIT, DGT,
+  SG, Legal Service, OLAF, EPSO, etc.). Their staff get role+stage recommendations; the
+  policy browse section only appears if they opt in and pick areas manually.
+- **Multi-theme DGs are intentional** (e.g. CLIMA → environment + energy/transport;
+  TAXUD → trade & customs + taxation; FISMA → economic policy + single market). The
+  theme mapping is a best-guess starting point — **L&D should confirm in the workshop**;
+  the department list itself is authoritative.
 
 ### Files still "To do" per the strategy (not blocking the build)
-Level extraction job, full DG map, full tool list, full mandatory list, and the
-human-review pass over low-confidence tags. The app degrades gracefully without them.
+Level extraction job, full tool list, full mandatory list, and the human-review pass over
+low-confidence tags. (The DG list and policy map are now complete.) The app degrades
+gracefully without the remaining items.
 
 ---
 
 ## 7. Validation the build should run on load (fail loud in dev)
 - Every `theme.roleWeights` key exists in `roles.json`.
 - Every `course.cluster` exists in `clusters.json`.
-- Every `tool.theme`, `mandatory theme`, and `dg map target` exists in `themes.json`.
+- Every `tool.theme` and `mandatory theme` exists in `themes.json`.
+- Every `dg_policy_map.policyThemes` id exists in `themes.json` (and is a `Browse: policy`
+  theme); every theme id used in `departments[].policyThemes` and in `map` values exists
+  in `policyThemes`.
+- Every key in `map` corresponds to a department in `departments` (labels match).
 - Every `course.theme` either exists in `themes.json` **or** starts with `general-`
   followed by a valid cluster id (the "no match" sentinel — not a matrix row).
 - No duplicate ids within any file.

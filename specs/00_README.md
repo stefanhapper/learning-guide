@@ -14,12 +14,11 @@ areas, mandatory training) — all powered by clean tags and a hand-built
 
 ## How to use this package with Cursor
 
-1. Drop the whole repo (these `specs/` files **and** the `data/` files) into a new
-   project folder and open it in Cursor.
+1. Open this repo in Cursor. Specs live in `specs/`; seed data in `public/data/`.
 2. Start with this file, then read the specs in order. Each is self-contained.
 3. Use `05_build_plan.md` as your task list. It contains ready-to-paste Cursor
    prompts, one per build step, in dependency order.
-4. The `data/` folder already contains real seed data derived from the Commission's
+4. `public/data/` already contains real seed data derived from the Commission's
    2025 catalogue and the draft matrix — the app can run against it on day one.
 
 ## Reading order
@@ -28,25 +27,30 @@ areas, mandatory training) — all powered by clean tags and a hand-built
 |---|---|
 | `00_README.md` | This file — orientation and conventions |
 | `01_product_spec.md` | What the tool does: questionnaire, two-mode behaviour, results page |
-| `02_data_model.md` | Every data file, its schema, and the **critical data gap** to plan around |
+| `02_data_model.md` | Every data file, its schema, and data status |
 | `03_ranking_algorithm.md` | The exact recommend-mode scoring + browse-mode filtering logic |
 | `04_architecture.md` | Stack, repo layout, components, state machine, instrumentation |
 | `05_build_plan.md` | Phased task list with copy-paste Cursor prompts and acceptance checks |
+| `source_strategy.md` | Original strategy document (background context) |
 
 ## Source documents this package is derived from
 
-- `Learning_Guidance_Tool_Strategy.md` — the strategy and implementation plan
+- `source_strategy.md` — the strategy and implementation plan
 - `Role_Theme_matrix.xlsx` — the 18-role × 57-theme draft relevance matrix
 - `Courses_2025_classified.xlsx` — the 2,052-course catalogue, cluster-tagged
 
 ## The one thing to read before writing any code
 
-The strategy assumes courses are tagged at **theme** level. **They are not yet** —
-the catalogue is currently tagged only at **cluster** level (9 categories). The
-recommend engine's join key is the *theme*, so the tool ships in a clearly-defined
-**degraded (cluster-granularity) mode** until theme tags exist, and upgrades
-automatically once they do. This is spelled out in `02_data_model.md §4` and the
-engine handles both. Build for the target model; degrade gracefully to today's data.
+All **2,052 courses** now carry draft **theme** tags and a **`themeConfidence`**
+score (0.20–0.97). Recommend mode joins on theme; courses with weak or missing
+matches land in **`general-<cluster>`** sentinels (~31% of the catalogue) and are
+**excluded** from recommendations. The engine also keeps a **cluster-granularity
+fallback** for `general-*` rows. See `02_data_model.md §5` and `03_ranking_algorithm.md §2–§3`.
+
+**Still null / placeholder today:** `level` on every course (level-distance scoring
+is neutral until filled), empty `mandatory_list.json` courses (Q7 hidden until
+populated), and a human-review pass on draft theme tags. The app degrades gracefully;
+quality improves as L&D drops updated JSON into `public/data/` — no code change required.
 
 ## Non-negotiable product rules (carried from the strategy)
 
@@ -54,7 +58,7 @@ engine handles both. Build for the target model; degrade gracefully to today's d
   by the rule that produced it. No black box.
 - **Mandatory training never mixes into developmental recommendations.** It lives in
   its own browse branch only.
-- **"General — [cluster]" / low-confidence courses are excluded** from
+- **`general-*` themes and `themeConfidence < 0.5` courses are excluded** from
   recommendations rather than surfaced with weak relevance.
 - **No free text, no accounts, no login, no learning history** in this PoC.
 - **Thumbs up/down instrumentation from day one** on every suggestion.

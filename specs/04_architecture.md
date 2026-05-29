@@ -23,7 +23,7 @@
 ```
 .
 ├── public/
-│   └── data/                 # the JSON files from this package's data/ folder
+│   └── data/                 # seed JSON (catalogue + reference tables)
 │       ├── clusters.json
 │       ├── roles.json
 │       ├── career_stages.json

@@ -2,15 +2,15 @@
 
 Eight steps in dependency order. Each step has a **paste-into-Cursor prompt** and an
 **acceptance check**. Do them in sequence; each produces what the next needs. Keep the
-`specs/` and `data/` folders in the repo so Cursor can reference them.
+`specs/` and `public/data/` folders in the repo so Cursor can reference them.
 
 ---
 
 ### Step 0 — Scaffold
 **Prompt:**
 > Scaffold a Vite + React + TypeScript app with Tailwind CSS and Vitest. Create the
-> folder structure described in `specs/04_architecture.md §2`. Copy the JSON files from
-> `data/` into `public/data/`. Add npm scripts for dev, build, and test. Don't write app
+> folder structure described in `specs/04_architecture.md §2` (JSON seed data is
+> already in `public/data/`). Add npm scripts for dev, build, and test. Don't write app
 > logic yet — just the skeleton, an empty `App.tsx`, and a passing placeholder test.
 
 **Accept:** `npm run dev` serves a blank app; `npm run test` passes.
@@ -134,4 +134,4 @@ layer, no HR integration, no ML. These are post-pilot decisions, not PoC scope.
 Owned by L&D, feeds the same JSON files: (1) theme-level tagging of courses, (2) the
 level field, (3) the audience overrides, (4) the full DG→policy map, (5) the full tool
 list, (6) the real mandatory course list, (7) the human-review pass over low-confidence
-tags. The app consumes these the moment they land in `data/`.
+tags. The app consumes these the moment they land in `public/data/`.
