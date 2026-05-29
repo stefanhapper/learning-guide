@@ -42,12 +42,14 @@ Ordered so profiling comes before filtering, and the lightest cognitive load com
 2. **How long in your current role?** — single select from the **4 career stages**
    (`career_stages.json`): Newcomer (<1y), Establishing (1–3y), Experienced (3–7y),
    Senior/Specialist (7+y).
-3. **Which DG do you work in?** — single select; used to pre-fill the policy branch and
-   refine recommendations. (DG list: see `02_data_model.md §3.6`; PoC may ship a
-   representative subset.)
+3. **Which DG do you work in?** — single select from `dg_policy_map.departments` (55
+   departments); stores the **`map` key** (dropdown label, e.g. `"DG AGRI — Agriculture
+   and Rural Development"`) in the profile. Used to pre-fill Q6 via `map[dg]`. Plus
+   "Other / not listed" (skips pre-fill).
 
 ### Block 2 — What you want to focus on (opt-in; each toggles a browse branch)
-4. **Need to learn a specific tool?** — yes → tool picker appears (`tool_list.json`).
+4. **Need to learn a specific tool?** — yes → tool picker from `tool_list.json` →
+   `tools[]` (7 seeded tools).
    *Tools come before languages deliberately: lower commitment, builds momentum.*
 5. **Interested in language learning right now?** — yes → pick language + level.
 6. **Want to explore EU policy areas?** — pre-filled from DG, adjustable/add more.

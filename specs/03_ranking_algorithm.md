@@ -12,16 +12,16 @@ browse-mode filtering. Implement as pure functions (no side effects, easy to uni
 type UserProfile = {
   role: string;            // roles.json id
   stage: string;           // career_stages.json id
-  dg?: string;             // for policy pre-fill
-  wantsTool?: string[];    // chosen tool ids (Q4)
+  dg?: string;             // dg_policy_map.map key (Q3 dropdown label), NOT acronym alone
+  wantsTool?: string[];    // tool_list.tools[].id values (Q4)
   wantsLanguage?: { language: string; level: string } | null; // (Q5)
-  wantsPolicy?: string[];  // policy theme ids, defaulted from DG, adjustable (Q6)
+  wantsPolicy?: string[];  // policy theme ids, defaulted from map[dg], adjustable (Q6)
   completedMandatory: string[]; // course ids ticked in Q7
 };
 ```
 
-Data inputs: `courses.json`, `themes.json`, `roles.json`, `career_stages.json`, plus the
-reference tables for browse mode.
+Data inputs: `AppData` (see `02_data_model.md` — file shapes). Browse mode reads
+`toolList.tools`, `mandatoryList`, and `dgPolicyMap.map` in addition to the catalogue.
 
 ---
 
@@ -36,9 +36,9 @@ A course is a recommend candidate **only if all** of these hold:
    `Browse: mandatory` course. **Mandatory training never enters recommend mode.**
 3. It is **not low-confidence or "General"**: exclude `themeConfidence < 0.5`, and
    exclude any course whose `theme` starts with `general-` (the "no match" sentinel,
-   pinned at 0.20). Both flag a course for human review — do not surface it with weak
-   relevance. (`clusterConfidence` is *not* used here; it only feeds the tiny tie-break
-   nudge in §3c.)
+   pinned at 0.20). Both flag a course for human review — do not surface with weak
+   relevance. **`clusterConfidence` is never used for eligibility** (metadata only; see
+   `02_data_model.md`).
 4. The user's role has a non-absent weight for at least one matching `Recommend` theme
    (see §3 for how a course maps to themes).
 
@@ -52,15 +52,14 @@ A course is a recommend candidate **only if all** of these hold:
 For a candidate course `c` and user `{role, stage}`:
 
 ### 3a. Resolve the course's theme weight for this role
-Note: `course.theme` is now populated on every course (a real theme id or a `general-*`
-sentinel). Eligibility §2.3 has already dropped `general-*` courses, so the normal path
-is the common case. Keep the fallback for any future untagged course.
-- **If `c.theme` is a real theme id:** `weight = themes[c.theme].roleWeights[role]` (may
-  be absent → this course scores 0 and drops out).
-- **If `c.theme` is missing or a `general-*` sentinel (fallback):** look at all
-  `Recommend` themes in `c.cluster`; take `weight = max(roleWeights[role])` across them
-  (H>M>L). If none present → drop. (In practice `general-*` is already excluded upstream;
-  this path mainly guards against untagged courses.)
+Only courses that passed §2 reach here. `general-*` sentinels are already excluded — do
+not look them up in `themes.json`.
+
+- **If `c.theme` is a real theme id** (exists in `themes.json`): `weight =
+  themes[c.theme].roleWeights[role]` (may be absent → score 0, drop).
+- **If `c.theme` is null or missing (fallback for untagged courses):** look at all
+  `Recommend` themes in `c.cluster`; take `weight = max(roleWeights[role])` (H>M>L). If
+  none present → drop. No untagged courses exist today; keep this path for future data.
 - **Audience override:** if `c.audienceOverride` is a non-null array and does **not**
   include `role`, drop the course (the override says this course is for other roles).
   If it includes `role`, treat weight as **H** (the override is an explicit "yes, this
@@ -152,18 +151,19 @@ name/description (e.g. "Dutch: Level 1", "French B2"). For the PoC, a lightweigh
 parser over the name is acceptable; expose matched language/level on the card.
 
 ### Tools (Q4)
-For each chosen tool in `tool_list.json`, show courses in that tool's `theme`
-(degraded: courses in the tool theme's cluster whose name/description mentions the tool
-name). Group results under each tool.
+For each chosen tool id, resolve the row in `toolList.tools` and show courses in that
+tool's `theme` (degraded: courses in the tool theme's cluster whose name/description
+mentions the tool name). Group results under each tool.
 
 ### Policy areas (Q6)
-Default `wantsPolicy` to `dg_policy_map.map[user.dg]`; let the user adjust/add. Show
+Default `wantsPolicy` to `dgPolicyMap.map[profile.dg]` (where `profile.dg` is the Q3
+dropdown label / map key); let the user adjust/add. Show
 courses in the selected `Browse: policy` themes (degraded: `EU Policy Areas` cluster,
 optionally name-matched to the policy theme keywords).
 
 ### Mandatory (Q7)
-Show every course in `mandatory_list.json.courses` **except** those in
-`completedMandatory`. No scoring; this is a compliance checklist.
+Show every course in `mandatoryList.courses` **except** those in `completedMandatory`.
+No scoring; this is a compliance checklist.
 
 ---
 

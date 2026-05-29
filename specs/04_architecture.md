@@ -58,7 +58,20 @@
 └── README.md
 ```
 
-## 3. The questionnaire as a state machine
+## 3. Implementation conventions (lock in on day one)
+
+These are easy to get wrong; they are spelled out fully in `02_data_model.md`:
+
+| Topic | Rule |
+|-------|------|
+| **File shapes** | `clusters`, `roles`, `career_stages`, `themes`, `courses` = bare arrays. `tool_list` = `{ tools: [...] }`. `dg_policy_map` = `{ policyThemes, departments, map }`. |
+| **`UserProfile.dg`** | The Q3 **map key** (dropdown label), looked up via `dgPolicyMap.map[dg]`. |
+| **Confidence** | `themeConfidence` for eligibility + `confFactor`. `clusterConfidence` is metadata only. |
+| **`general-*` themes** | Never in `themes.json`; never in recommend results; never matrix-looked-up. |
+| **Cluster fallback** | Only when `course.theme` is null/missing — not for `general-*`. |
+| **Build order** | Complete engine Steps 2–5 (`config` → `recommend` → `browse` → tests) **before** questionnaire UI (Steps 6–7). Validate ranking against real `public/data/` in a dev harness or test before building the flow. |
+
+## 4. The questionnaire as a state machine
 
 State object = the `UserProfile` from `03 §1` plus a `step` cursor. Transitions:
 
@@ -77,7 +90,7 @@ Rules:
 - A persistent "Back" is available; answers are preserved when navigating back.
 - A progress indicator shows 7 steps. No timers, no auto-advance on the opt-in Qs.
 
-## 4. Results assembly
+## 5. Results assembly
 
 On reaching RESULTS, call once:
 ```ts
@@ -88,7 +101,7 @@ const sections = assembleResults(profile, data);
 empty opt-in sections, and keeps the mandatory section if anything is outstanding.
 Render each via `<Section>` → `<CourseCard>`.
 
-## 5. Components
+## 6. Components
 
 - `QuestionnaireFlow` — owns flow state, renders the current step, Back/Next.
 - Step components — dumb, controlled inputs; single/multi-select, all tap targets
@@ -98,7 +111,7 @@ Render each via `<Section>` → `<CourseCard>`.
 - `CourseCard` — name, truncated description (expand on tap), hours/participants,
   explanation line (recommend only), thumbs up/down.
 
-## 6. Data loading & validation
+## 7. Data loading & validation
 
 `loadData()` fetches the 8 JSON files in parallel, returns a typed `AppData` object.
 In **dev**, run `validateData(appData)` (the checks in `02 §7`) and `console.error`
@@ -109,7 +122,7 @@ loading state while fetching (`courses.json` is the only sizeable file).
 > (id, name, cluster, theme, level, confidence, hours, participants) loaded up front and
 > a separate `descriptions.json` lazy-loaded on card expand. Not required for the PoC.
 
-## 7. Instrumentation (required from day one)
+## 8. Instrumentation (required from day one)
 
 Every suggestion carries a thumbs up/down. On click, call:
 ```ts
@@ -132,13 +145,13 @@ Sink options (configurable, in priority order for a PoC):
 
 This is what Phase 4 (pilot & learn) consumes to tune the matrix weights and fix tags.
 
-## 8. Accessibility & tone
+## 9. Accessibility & tone
 
 Keyboard-navigable, large tap targets, sufficient contrast, sensible focus order.
 Explanation lines and empty states are plain and honest. No dark patterns, no nudging
 toward any course. The tool should feel like a calm filing assistant, not a salesperson.
 
-## 9. Build & run
+## 10. Build & run
 
 ```
 npm install

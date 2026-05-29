@@ -8,11 +8,44 @@ in `public/data/` and are fetched as static assets at `/data/`. The reference ta
 All `id` fields are **slugs** (lowercase, `&`→`and`, non-alphanumerics→`-`). Slugs are
 the join keys between files. Keep them stable.
 
+JSON files may include a `_note` string field for human editors; **ignore it at runtime**.
+
+---
+
+## File shapes (read before `types.ts`)
+
+| File | Top-level shape |
+|------|-----------------|
+| `clusters.json` | `Cluster[]` — bare array |
+| `roles.json` | `Role[]` — bare array |
+| `career_stages.json` | `CareerStage[]` — bare array (**not** wrapped) |
+| `themes.json` | `Theme[]` — bare array |
+| `courses.json` | `Course[]` — bare array |
+| `tool_list.json` | `ToolList` — **object** with a `tools` array (**not** a bare array) |
+| `mandatory_list.json` | `MandatoryList` — object |
+| `dg_policy_map.json` | `DgPolicyMap` — object with `policyThemes`, `departments`, `map` |
+
+Aggregate type for `loadData()`:
+
+```ts
+type AppData = {
+  clusters: Cluster[];
+  roles: Role[];
+  careerStages: CareerStage[];
+  themes: Theme[];
+  courses: Course[];
+  toolList: ToolList;
+  mandatoryList: MandatoryList;
+  dgPolicyMap: DgPolicyMap;
+};
+```
+
 ---
 
 ## 1. `clusters.json` — 9 top-level L&D categories
 ```ts
 type Cluster = { id: string; name: string };
+// File: Cluster[]  (bare array)
 ```
 The 9: Strategy/Law & Policymaking, Leadership & Management, Human Resources,
 IT & Digital Skills, Languages, Finance & Admin, Communication,
@@ -21,6 +54,7 @@ Security/Safety & Compliance, EU Policy Areas.
 ## 2. `roles.json` — the 18 role families (matrix columns)
 ```ts
 type Role = { id: string; label: string };
+// File: Role[]  (bare array)
 ```
 Roles: Administrative assistance, Audit, Budget and finance, Communication,
 Conferences and logistics, Document management, Economics, Learning & development,
@@ -35,13 +69,15 @@ Security, Translation and interpretation, Management, Human resources.
 ## 3. `career_stages.json` — 4 levels (NOT in the matrix)
 ```ts
 type CareerStage = { id: string; label: string; desc: string; order: number };
+// File: CareerStage[]  (bare array — do NOT wrap in { stages: [...] })
 ```
 `newcomer`(0), `establishing`(1), `experienced`(2), `senior`(3). The `order` field is
 used by the ranker for level-distance maths. **Career stage is applied at scoring time,
 never encoded in the matrix.**
 
 ## 4. `themes.json` — the ~50 themes WITH the role matrix folded in ⭐
-This is the single source of truth for the relevance matrix. 57 theme rows.
+This is the single source of truth for the relevance matrix. 57 theme rows. File: `Theme[]`
+(bare array). **`general-<cluster>` ids are never rows here** — see §5.1.
 ```ts
 type Branch =
   | 'Recommend'
@@ -112,43 +148,55 @@ type Course = {
 > `themes.json` (they are deliberate "no match" sentinels) — the engine must treat any
 > `theme` starting with `general-` as "not recommendable", not look it up in the matrix.
 
-### 5.2 Two-mode engine — still required, now mostly for the General buckets
-Because some courses resolve to a real theme and some to a `general-<cluster>` sentinel,
-the engine still chooses per course at runtime:
+### 5.2 Theme resolution vs. cluster fallback (do not conflate)
 
-- **Theme-granularity (normal path):** `course.theme` is a real theme id → join straight
-  to that matrix row. Full precision. This is now the common case.
-- **Cluster-granularity (fallback):** `course.theme` is missing **or** a `general-*`
-  sentinel → match against **all `Recommend` themes within the course's cluster**, taking
-  the **maximum role weight** for the user's role. Keep this path: it covers the General
-  buckets and any future course that arrives untagged.
+**`general-*` courses never enter recommend mode.** They are excluded in
+`03_ranking_algorithm.md §2.3` (low confidence + not a real theme). They may still
+appear in browse sections if a filter matches. **Never look up `general-*` in
+`themes.json`.**
 
-Build the engine to read whatever is present. As the L&D review upgrades draft tags and
-fills in `level`, recommendation quality climbs with **no code change**. Do not hard-code
-the assumption that every `theme` is a valid matrix row.
+For courses that *are* recommend candidates, weight resolution works as follows:
+
+- **Theme-granularity (normal path):** `course.theme` is a real theme id (exists in
+  `themes.json`) → join straight to that matrix row. This is the common case (~69% of
+  the catalogue after exclusions).
+- **Cluster-granularity (fallback only):** `course.theme` is **null or missing**
+  (untagged course — none today, but keep the path). Look at all `Recommend` themes in
+  `course.cluster` and take `max(roleWeights[role])` (H>M>L). If none → drop.
+
+Do **not** apply the cluster fallback to `general-*` sentinels — they are filtered out
+upstream. As L&D upgrades draft tags and fills in `level`, quality climbs with **no code
+change**. Do not assume every `theme` value is a matrix row.
 
 When `level` is null the level-distance term is neutralised (treated as
 "unknown → no bonus, no penalty"; see `03_ranking_algorithm.md §3`).
 
-### Confidence buckets, for the exclusion rule
-Two independent scores per course:
-- **`clusterConfidence`** (upstream cluster tag): of 2,052 courses ~678 high (≥0.8),
-  ~763 medium (0.5–0.8), ~611 low (<0.5).
-- **`themeConfidence`** (this theming pass): ~911 high (≥0.8), ~466 medium (0.5–0.8),
-  ~675 low (<0.5), of which ~634 are `general-*` buckets pinned at 0.20.
+### Confidence buckets — which score does what
+Two independent scores per course; **do not mix them in the engine**:
 
-Recommend mode **excludes** `themeConfidence < 0.5` and any `general-*` theme (see
-`03_ranking_algorithm.md §2`). Such courses may still appear in browse sections if they
-match a filter.
+| Field | Used for |
+|-------|----------|
+| **`themeConfidence`** | Recommend **eligibility** (`< 0.5` → exclude) and the **confFactor** tie-break nudge in scoring (`03 §3c`) |
+| **`clusterConfidence`** | **Metadata only** in the PoC — upstream cluster-tag quality, useful for L&D review dashboards. **Never** used for eligibility or `confFactor`. |
+
+Distribution today: `themeConfidence` ~911 high (≥0.8), ~466 medium (0.5–0.8), ~675 low
+(<0.5), of which ~634 are `general-*` buckets pinned at 0.20. Recommend mode **excludes**
+`themeConfidence < 0.5` and any `general-*` theme (see `03_ranking_algorithm.md §2`).
+Such courses may still appear in browse sections if they match a filter.
 
 ## 6. Reference tables (small, hand-maintained, PLACEHOLDER seeds provided)
 
 ### `tool_list.json` — tools offered in the Q4 tool picker
 ```ts
 type Tool = { id: string; name: string; theme: string /* -> themes.json id */ };
+
+type ToolList = {
+  tools: Tool[];   // required — the file is NOT a bare Tool[]
+  _note?: string;  // optional, ignored at runtime
+};
 ```
-Seeded with Sysper, SUMMA, ABAC, Ares, eDomec, Microsoft 365, GPT@EC, each pointing at
-its `Browse: tool` (or AI) theme. **Confirm/extend in the workshop.**
+Access via `appData.toolList.tools`. Seeded with Sysper, SUMMA, ABAC, Ares, eDomec,
+Microsoft 365, GPT@EC. **Confirm/extend in the workshop.**
 
 ### `mandatory_list.json` — Q7 checklist source
 ```ts
@@ -188,6 +236,8 @@ split of DG NEAR into **DG ENEST** and **DG MENA**, and current names (e.g. DG T
 - **`map` keys are the dropdown labels**, formatted `"DG AGRI — Agriculture and Rural
   Development"` (DGs get a `DG ` prefix; services/agencies/interinstitutional do not).
   Values are the policy theme ids used to pre-fill Q6.
+- **`UserProfile.dg` stores the chosen map key** (the dropdown label string), **not** the
+  acronym alone. Look up pre-fill with `dgPolicyMap.map[profile.dg]`.
 - **Horizontal / corporate departments map to `[]`** (18 of them: HR, COMM, DIGIT, DGT,
   SG, Legal Service, OLAF, EPSO, etc.). Their staff get role+stage recommendations; the
   policy browse section only appears if they opt in and pick areas manually.
@@ -206,7 +256,8 @@ gracefully without the remaining items.
 ## 7. Validation the build should run on load (fail loud in dev)
 - Every `theme.roleWeights` key exists in `roles.json`.
 - Every `course.cluster` exists in `clusters.json`.
-- Every `tool.theme` and `mandatory theme` exists in `themes.json`.
+- Every `toolList.tools[].theme` and every `mandatoryList.mandatoryThemes[]` id exists in
+  `themes.json`.
 - Every `dg_policy_map.policyThemes` id exists in `themes.json` (and is a `Browse: policy`
   theme); every theme id used in `departments[].policyThemes` and in `map` values exists
   in `policyThemes`.

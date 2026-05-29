@@ -52,6 +52,12 @@ is neutral until filled), empty `mandatory_list.json` courses (Q7 hidden until
 populated), and a human-review pass on draft theme tags. The app degrades gracefully;
 quality improves as L&D drops updated JSON into `public/data/` — no code change required.
 
+## Implementation conventions (day-one)
+
+Before writing `types.ts` or the engine, read **`02_data_model.md`** (file shapes,
+`AppData`, `ToolList`, `UserProfile.dg` = map key) and **`04_architecture.md §3`**
+(confidence rules, `general-*` exclusion, engine-before-UI build order).
+
 ## Non-negotiable product rules (carried from the strategy)
 
 - **Rule-based, transparent, debuggable.** Every recommendation must be explainable
